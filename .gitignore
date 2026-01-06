@@ -1,0 +1,15 @@
+# Frontend
+frontend-react/node_modules/
+frontend-react/dist/
+
+# Backend / Python
+__pycache__/
+backend/__pycache__/
+
+# Runtime / generated
+outputs/
+uploads/
+uploads_api/
+
+# Editor
+.vscode/

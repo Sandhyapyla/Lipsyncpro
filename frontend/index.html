@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multilingual Lip‑Sync (Wav2Lip)</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #1e293b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #7c3aed;
+        --border: #334155;
+        --success: #10b981;
+        --btn: #111827;
+        --btnText: #fff;
+      }
+      * { box-sizing: border-box; }
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 2rem; background: var(--bg); color: var(--text); }
+      .container { max-width: 1080px; margin: 0 auto; }
+      .nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+      .brand { display:flex; align-items:center; gap:0.6rem; font-weight:700; }
+      .navlinks { display:flex; gap:1rem; align-items:center; }
+      .link { color: var(--text); text-decoration:none; padding:0.4rem 0.6rem; border-radius:8px; }
+      .link:hover { background:#0b1220; }
+      .toggle { background: var(--btn); color: var(--btnText); border:none; padding:0.5rem 0.8rem; border-radius:8px; cursor:pointer; }
+      .hero { background: linear-gradient(135deg, #1f1f46, #1b1b32); border:1px solid #2f2f65; border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem; }
+      h1 { margin: 0 0 0.4rem; }
+      .small { font-size: 0.9rem; color: var(--muted); }
+      .panel { background: var(--panel); border:1px solid var(--border); border-radius: 12px; padding: 1rem; margin: 0.8rem 0; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .row { margin: 0.6rem 0; }
+      label { display:block; margin-bottom: 0.3rem; color: var(--muted); }
+      input, select, button { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 10px; background: #0b1220; color: var(--text); }
+      input::file-selector-button { border: none; background: var(--accent); color:#fff; padding:0.6rem 0.8rem; border-radius:8px; margin-right:0.6rem; cursor:pointer; }
+      button { background: var(--accent); color:#fff; cursor:pointer; border: none; }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      .status { margin-top: 1rem; font-weight: 600; }
+      video { width: 100%; border-radius: 10px; border:1px solid var(--border); }
+      .steps { display:flex; gap: 0.8rem; align-items:center; }
+      .step { background:#0b1220; border:1px solid var(--border); padding:0.4rem 0.7rem; border-radius:10px; font-size:0.9rem; color: var(--muted); }
+      .progress { height: 10px; background:#0b1220; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+      .bar { height:100%; width:0%; background: linear-gradient(90deg, var(--accent), var(--success)); transition: width 0.25s ease; }
+      .cta { display:flex; gap:0.8rem; margin-top:0.6rem; }
+      .cta .primary { background: var(--accent); color:#fff; padding:0.7rem 1rem; border-radius:10px; text-decoration:none; }
+      .cta .secondary { background: #0b1220; color: var(--text); padding:0.7rem 1rem; border-radius:10px; text-decoration:none; border:1px solid var(--border); }
+      .features { display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; }
+      .feature { background: var(--panel); border:1px solid var(--border); border-radius:12px; padding:1rem; }
+      .foot { display:flex; justify-content:space-between; align-items:center; margin-top:1rem; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="nav">
+        <div class="brand"><span>💬</span><span>LipSyncPro</span></div>
+        <div class="navlinks">
+          <a class="link" href="#home">Home</a>
+          <a class="link" href="#features">Features</a>
+          <a class="link" href="#get-started">Get Started</a>
+          <button id="theme" class="toggle">Toggle Theme</button>
+        </div>
+      </div>
+      <div class="hero">
+        <h1>AI‑Powered Lip Sync</h1>
+        <p class="small">Upload a video, pick languages and voice gender, then generate a lip‑synced output.</p>
+        <div class="cta">
+          <a class="primary" href="#get-started">Get Started</a>
+          <a class="secondary" href="#features">Learn More</a>
+        </div>
+      </div>
+
+      <div id="get-started" class="panel">
+        <div class="row">
+          <label>Step 1 • Upload your video</label>
+          <input id="file" type="file" accept="video/*" />
+        </div>
+        <div class="row">
+          <label>Or Google Drive file URL/ID</label>
+          <input id="drive" type="text" placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing" />
+        </div>
+        <div class="steps">
+          <div class="step">1 Upload</div>
+          <div class="step">2 STT</div>
+          <div class="step">3 Translate</div>
+          <div class="step">4 TTS</div>
+          <div class="step">5 Wav2Lip</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="row">
+          <label>Source language</label>
+          <select id="src">
+            <option value="auto">Auto detect</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="te">Telugu</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="ru">Russian</option>
+            <option value="zh-cn">Chinese (Simplified)</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Target language</label>
+          <select id="tgt">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="te">Telugu</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="ru">Russian</option>
+            <option value="zh-cn">Chinese (Simplified)</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>Voice gender</label>
+        <select id="gender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+
+      <div class="panel">
+        <div class="row">
+          <button id="detect" disabled>Detect Text</button>
+        </div>
+        <div class="progress"><div id="bar" class="bar"></div></div>
+        <div id="status" class="status"></div>
+      </div>
+
+      <div id="texts" class="panel"></div>
+      <div id="video" class="panel"></div>
+
+      <div id="features" class="panel">
+        <h2>Features</h2>
+        <div class="features">
+          <div class="feature"><strong>Fast</strong><p class="small">GPU accelerated Whisper and Wav2Lip.</p></div>
+          <div class="feature"><strong>Multilingual</strong><p class="small">Supports English, Hindi, Telugu, Spanish, and more.</p></div>
+          <div class="feature"><strong>Custom Voice</strong><p class="small">Male/Female neural voices per language.</p></div>
+        </div>
+        <div class="foot"><span>© 2026 LipSyncPro</span><span>Built with FastAPI</span></div>
+      </div>
+    </div>
+
+    <script>
+      const fileInput = document.getElementById("file");
+      const srcSel = document.getElementById("src");
+      const tgtSel = document.getElementById("tgt");
+      const genderSel = document.getElementById("gender");
+      const detectBtn = document.getElementById("detect");
+      const driveInput = document.getElementById("drive");
+      const barEl = document.getElementById("bar");
+      const statusEl = document.getElementById("status");
+      const textsEl = document.getElementById("texts");
+      const videoEl = document.getElementById("video");
+      const themeBtn = document.getElementById("theme");
+
+      fileInput.addEventListener("change", () => {
+        detectBtn.disabled = !fileInput.files.length;
+      });
+      driveInput.addEventListener("input", () => {
+        detectBtn.disabled = !(driveInput.value.trim().length || fileInput.files.length);
+      });
+
+      const dark = {
+        bg: "#0f172a", panel: "#1e293b", text: "#e2e8f0", muted: "#94a3b8", accent: "#7c3aed", border: "#334155", success:"#10b981", btn:"#111827", btnText:"#fff"
+      };
+      const light = {
+        bg: "#f8fafc", panel:"#ffffff", text:"#111827", muted:"#6b7280", accent:"#7c3aed", border:"#e5e7eb", success:"#10b981", btn:"#111827", btnText:"#fff"
+      };
+      let isDark = true;
+      function applyTheme(t) {
+        const r = document.documentElement;
+        r.style.setProperty("--bg", t.bg);
+        r.style.setProperty("--panel", t.panel);
+        r.style.setProperty("--text", t.text);
+        r.style.setProperty("--muted", t.muted);
+        r.style.setProperty("--accent", t.accent);
+        r.style.setProperty("--border", t.border);
+        r.style.setProperty("--success", t.success);
+        r.style.setProperty("--btn", t.btn);
+        r.style.setProperty("--btnText", t.btnText);
+      }
+      themeBtn.addEventListener("click", () => {
+        isDark = !isDark;
+        applyTheme(isDark ? dark : light);
+      });
+      applyTheme(dark);
+
+      async function createJob(sttId) {
+        const fd = new FormData();
+        fd.append("stt_id", sttId);
+        fd.append("tgt_lang", tgtSel.value);
+        fd.append("voice_gender", genderSel.value);
+        const res = await fetch("/api/generate", { method: "POST", body: fd });
+        if (!res.ok) throw new Error("Failed to create job");
+        return res.json();
+      }
+
+      async function pollJob(id) {
+        while (true) {
+          const res = await fetch(`/api/jobs/${id}`);
+          const data = await res.json();
+          statusEl.textContent = `${data.status} — ${data.progress || ""}`;
+          const p = (data.progress || "").toLowerCase();
+          let pct = 0;
+          if (p.includes("extracting")) pct = 20;
+          else if (p.includes("whisper")) pct = 40;
+          else if (p.includes("translating")) pct = 60;
+          else if (p.includes("generating tts")) pct = 80;
+          else if (p.includes("wav2lip")) pct = 95;
+          barEl.style.width = pct + "%";
+          if (data.status === "COMPLETED") {
+            barEl.style.width = "100%";
+            textsEl.innerHTML = `
+              <p><strong>Original:</strong> ${data.original_text || ""}</p>
+              <p><strong>Translated:</strong> ${data.translated_text || ""}</p>
+            `;
+            videoEl.innerHTML = `<video controls src="${data.download_url}"></video>`;
+            break;
+          }
+          if (data.status === "FAILED") {
+            statusEl.textContent = `FAILED — ${data.error || ""}`;
+            break;
+          }
+          await new Promise(r => setTimeout(r, 2000));
+        }
+      }
+
+      let currentSttId = null;
+
+      detectBtn.addEventListener("click", async () => {
+        try {
+          detectBtn.disabled = true;
+          statusEl.textContent = "Submitting for STT...";
+          barEl.style.width = "30%";
+          const fd = new FormData();
+          if (fileInput.files.length) fd.append("file", fileInput.files[0]);
+          if (driveInput.value.trim().length) fd.append("drive_url", driveInput.value.trim());
+          fd.append("src_lang", srcSel.value);
+          const res = await fetch("/api/stt", { method: "POST", body: fd });
+          const data = await res.json();
+          if (res.ok) {
+            currentSttId = data.id;
+            barEl.style.width = "60%";
+            statusEl.textContent = "Detected text";
+            textsEl.innerHTML = `
+              <p><strong>Original transcript:</strong></p>
+              <p>${data.transcript || ""}</p>
+              <div class="row"><button id="start">Start Translation</button></div>
+            `;
+            videoEl.innerHTML = `<video controls src="/api/jobs/${data.id}/download" style="display:none"></video>`;
+            const startBtn = document.getElementById("start");
+            startBtn.addEventListener("click", async () => {
+              try {
+                statusEl.textContent = "Starting translation...";
+                barEl.style.width = "70%";
+                const { id } = await createJob(currentSttId);
+                await pollJob(id);
+              } catch (e) {
+                statusEl.textContent = "Error: " + e.message;
+              }
+            });
+          } else {
+            statusEl.textContent = "Error: " + (data.error || "STT failed");
+          }
+        } catch (e) {
+          statusEl.textContent = "Error: " + e.message;
+        } finally {
+          detectBtn.disabled = false;
+        }
+      });
+
+      </script>
+  </body>
+  </html>
